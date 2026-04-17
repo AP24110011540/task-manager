@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Task Manager</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<h1>Task Management System</h1>
+
+<form action="/add" method="POST">
+    <input type="text" name="title" placeholder="Task Title" required>
+    <input type="date" name="deadline" required>
+    <input type="text" name="category" placeholder="Category">
+    <button type="submit">Add Task</button>
+</form>
+
+<table>
+    <tr>
+        <th>Task</th>
+        <th>Deadline</th>
+        <th>Category</th>
+        <th>Status</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for task in tasks %}
+    <tr>
+        <td>{{ task[1] }}</td>
+        <td>{{ task[2] }}</td>
+        <td>{{ task[3] }}</td>
+        <td>{{ task[4] }}</td>
+        <td>
+            <a href="/complete/{{ task[0] }}">Done</a>
+            <a href="/delete/{{ task[0] }}">Delete</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+</body>
+</html>
